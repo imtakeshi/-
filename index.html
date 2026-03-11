@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Определить размер кольца</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="app__header">
+      <h1 class="app__title">Подбор размера кольца</h1>
+      <p class="app__subtitle">
+        Передвиньте бегунок или введите диаметр, чтобы узнать размер кольца.
+      </p>
+    </header>
+
+    <main class="app__main">
+      <section class="controls">
+        <div class="controls__row">
+          <label for="diameterRange" class="controls__label">
+            Диаметр пальца, мм
+          </label>
+          <div class="controls__value">
+            <input
+              id="diameterInput"
+              type="number"
+              min="13"
+              max="24"
+              step="0.1"
+              value="17"
+              class="controls__number-input"
+            />
+          </div>
+        </div>
+
+        <input
+          id="diameterRange"
+          type="range"
+          min="13"
+          max="24"
+          step="0.1"
+          value="17"
+          class="controls__range"
+        />
+
+        <div class="controls__row controls__row--small">
+          <span class="controls__hint">
+            Стандартный диапазон: 13–24 мм (размеры колец примерно 13–24).
+          </span>
+        </div>
+      </section>
+
+      <section class="visual">
+        <div class="visual__ring-wrapper">
+          <div class="visual__ring" id="ringPreview">
+            <span class="visual__finger-line visual__finger-line--h"></span>
+            <span class="visual__finger-line visual__finger-line--v"></span>
+          </div>
+        </div>
+        <p class="visual__note">
+          Диаметр круга соответствует выбранному размеру в масштабе экрана.
+        </p>
+      </section>
+
+      <section class="result">
+        <div class="result__card">
+          <div class="result__row">
+            <span class="result__label">Размер кольца (Россия / Европа):</span>
+            <span class="result__value" id="sizeValue">17,0</span>
+          </div>
+          <div class="result__row">
+            <span class="result__label">Диаметр, мм:</span>
+            <span class="result__value" id="diameterValue">17,0</span>
+          </div>
+          <div class="result__row">
+            <span class="result__label">Окружность пальца, мм:</span>
+            <span class="result__value" id="circumferenceValue">53,4</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="instructions">
+        <h2 class="instructions__title">Как пользоваться</h2>
+        <ol class="instructions__list">
+          <li>Измерьте диаметр пальца или внутренний диаметр подходящего кольца.</li>
+          <li>Введите значение в миллиметрах или сдвиньте бегунок.</li>
+          <li>Посмотрите, какой размер кольца вам подходит.</li>
+        </ol>
+        <p class="instructions__tip">
+          Для более точного результата измеряйте несколько раз и округляйте до ближайших 0,25–0,5 мм.
+        </p>
+      </section>
+    </main>
+
+    <footer class="app__footer">
+      <p class="app__footer-text">
+        Этот виджет можно встраивать на сайт через <code>&lt;iframe&gt;</code> или открывать по ссылке.
+      </p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
